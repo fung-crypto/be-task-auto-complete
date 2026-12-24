@@ -4,7 +4,7 @@
 
 Chrome 擴充功能：在 Best-Estate（`agent.best-estate.jp`）的任務列表，自動把任務勾選為「対応済み」（已完成）。
 
-> **安裝前請注意：** 預設開啟「自動完成」，四個優先度（HIGHEST／HIGH／MEDIUM／LOW）全部處理。安裝後一打開任務列表就會立刻開始完成任務。不想這樣的話，請馬上取消右下角的「自動完成」。
+> **安裝前請注意：** 預設開啟「自動完成」，四個優先度（HIGHEST／HIGH／MEDIUM／LOW）全部處理。安裝後一打開任務列表就會立刻開始完成任務。不想這樣的話，請馬上在側邊欄取消「自動完成」。
 
 ## 安裝步驟
 
@@ -28,9 +28,9 @@ Chrome 擴充功能：在 Best-Estate（`agent.best-estate.jp`）的任務列表
 
 **步驟 1：** 登入 Best-Estate，打開任務列表（`/tasks`）。已經開著就按 F5（Mac 按 ⌘R）。
 
-**步驟 2：** 查看右下角的「任務自動完成」視窗。
+**步驟 2：** 按右下角的「☑ 任務自動完成」按鈕（或工具列圖示）打開側邊欄。
 
-![右下角視窗](images/panel.png)
+![側邊欄](images/sidebar.png)
 
 **步驟 3：** 在「要處理的優先度」取消不想自動完成的項目。
 
@@ -46,13 +46,11 @@ Chrome 擴充功能：在 Best-Estate（`agent.best-estate.jp`）的任務列表
 
 - 語言：繁體中文／简体中文／日本語／English／Tiếng Việt
 - **開啟未完成任務**：前往 `/tasks?status=pending`
-- 右下角視窗按 × 關閉後，可在側邊欄重新開啟
-
-![側邊欄](images/sidebar.png)
+- 右下角按鈕可在側邊欄關閉或重新顯示
 
 ## 常見問題
 
-**看不到視窗？** 確認網址是 `agent.best-estate.jp/tasks`，再重新整理。
+**看不到按鈕？** 確認網址是 `agent.best-estate.jp/tasks`，再重新整理。
 
 **想停止？** 取消「自動完成」；批次處理中請重新整理頁面。
 

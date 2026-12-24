@@ -2,7 +2,7 @@
 globalThis.BE_I18N = {
   zh: {
     title: "任務自動完成", auto: "自動完成（載入／換頁時）", levels: "要處理的優先度：", run: "一鍵全部完成",
-    none: "（尚無紀錄）", close: "關閉浮動視窗", showPanel: "在網頁右下角顯示浮動視窗", open: "開啟未完成任務", lang: "語言",
+    none: "（尚無紀錄）", showPanel: "在網頁右下角顯示開啟側邊欄的按鈕", open: "開啟未完成任務", lang: "語言",
     noTab: "請先開啟任務列表（按上方「開啟未完成任務」），再試一次",
     idle: "自動檢查：第 {0} 頁沒有需要完成的任務", autoRun: "自動處理中（第 {0} 頁）…",
     autoOk: "自動完成：第 {0} 頁已完成 {1} 個（本次載入累計）", autoFail: "自動處理失敗（第 {0} 頁），稍後重試",
@@ -12,7 +12,7 @@ globalThis.BE_I18N = {
   },
   cn: {
     title: "任务自动完成", auto: "自动完成（载入／翻页时）", levels: "要处理的优先级：", run: "一键全部完成",
-    none: "（暂无记录）", close: "关闭浮窗", showPanel: "在网页右下角显示浮窗", open: "打开未完成任务", lang: "语言",
+    none: "（暂无记录）", showPanel: "在网页右下角显示打开侧边栏的按钮", open: "打开未完成任务", lang: "语言",
     noTab: "请先打开任务列表（点上方“打开未完成任务”），再试一次",
     idle: "自动检查：第 {0} 页没有需要完成的任务", autoRun: "自动处理中（第 {0} 页）…",
     autoOk: "自动完成：第 {0} 页已完成 {1} 个（本次载入累计）", autoFail: "自动处理失败（第 {0} 页），稍后重试",
@@ -22,7 +22,7 @@ globalThis.BE_I18N = {
   },
   ja: {
     title: "タスク自動完了", auto: "自動完了（読み込み・ページ切替時）", levels: "対象の優先度：", run: "すべて完了にする",
-    none: "（記録なし）", close: "パネルを閉じる", showPanel: "ページ右下にパネルを表示", open: "未対応タスクを開く", lang: "言語",
+    none: "（記録なし）", showPanel: "ページ右下にサイドバーを開くボタンを表示", open: "未対応タスクを開く", lang: "言語",
     noTab: "先にタスク一覧を開いてください（上の「未対応タスクを開く」）",
     idle: "自動確認：{0}ページ目に対象タスクはありません", autoRun: "自動処理中（{0}ページ目）…",
     autoOk: "自動完了：{0}ページ目で{1}件完了（今回の累計）", autoFail: "自動処理に失敗（{0}ページ目）。後で再試行します",
@@ -32,7 +32,7 @@ globalThis.BE_I18N = {
   },
   en: {
     title: "Task Auto-Complete", auto: "Auto-complete on load / page change", levels: "Levels to process:", run: "Complete all",
-    none: "(no record yet)", close: "Close panel", showPanel: "Show the panel at the bottom right of the page", open: "Open pending tasks", lang: "Language",
+    none: "(no record yet)", showPanel: "Show the sidebar button at the bottom right of the page", open: "Open pending tasks", lang: "Language",
     noTab: "Open the task list first (use “Open pending tasks” above), then try again",
     idle: "Auto check: nothing to complete on page {0}", autoRun: "Working (page {0})…",
     autoOk: "Auto: page {0}, {1} completed (this load)", autoFail: "Failed on page {0}, will retry",
@@ -42,7 +42,7 @@ globalThis.BE_I18N = {
   },
   vi: {
     title: "Tự động hoàn thành nhiệm vụ", auto: "Tự động hoàn thành khi tải / chuyển trang", levels: "Mức ưu tiên cần xử lý:", run: "Hoàn thành tất cả",
-    none: "(chưa có lịch sử)", close: "Đóng bảng", showPanel: "Hiện bảng ở góc dưới bên phải trang", open: "Mở nhiệm vụ chưa xử lý", lang: "Ngôn ngữ",
+    none: "(chưa có lịch sử)", showPanel: "Hiện nút mở thanh bên ở góc dưới bên phải trang", open: "Mở nhiệm vụ chưa xử lý", lang: "Ngôn ngữ",
     noTab: "Hãy mở danh sách nhiệm vụ trước (bấm “Mở nhiệm vụ chưa xử lý” ở trên), rồi thử lại",
     idle: "Tự kiểm tra: trang {0} không có nhiệm vụ cần hoàn thành", autoRun: "Đang xử lý (trang {0})…",
     autoOk: "Tự động: trang {0}, đã hoàn thành {1} (lần tải này)", autoFail: "Xử lý thất bại (trang {0}), sẽ thử lại",

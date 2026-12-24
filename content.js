@@ -95,13 +95,9 @@
   }
 
   // ---- 狀態訊息（記低 key＋數字，換語言都睇得明）----
-  let msgEl = null, last = null;
   const stamp = () => { const d = new Date(); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
-  const setText = (el, v) => { if (el && el.textContent !== v) el.textContent = v; };
   function status(key, ...args) {
-    last = { at: stamp(), key, args };
-    setText(msgEl, BE_LINE(cfg.lang, last));
-    chrome.storage.local.set({ last });
+    chrome.storage.local.set({ last: { at: stamp(), key, args } });
   }
   // 現時第幾頁：數字掣入面 class 同其他唔同嘅就係現頁（搵唔到就 ?）
   function curPage() {
@@ -173,42 +169,18 @@
     setTimeout(kick, 300);
   }
 
-  // ---- 浮窗（可以撳 × 關，喺側邊欄再開返）----
-  const removePanel = () => { document.getElementById("be-autodone-panel")?.remove(); msgEl = null; };
+  // ---- 右下角細掣：撳一下開側邊欄（所有設定都喺側邊欄）----
+  const removePanel = () => document.getElementById("be-autodone-panel")?.remove();
   function buildPanel() {
     if (!cfg.showPanel) return removePanel();
     if (document.getElementById("be-autodone-panel")) return;
-    const T = (k) => BE_T(cfg.lang, k);
-    const box = document.createElement("div");
-    box.id = "be-autodone-panel";
-    box.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483000;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:8px 10px;font:12px/1.5 sans-serif;color:#1e293b;width:200px";
-    box.innerHTML = `
-      <button data-close style="float:right;border:0;background:none;font-size:16px;line-height:1;cursor:pointer;color:#64748b">×</button>
-      <div style="font-weight:700;margin-bottom:4px">${T("title")}</div>
-      <label style="display:block"><input type="checkbox" data-auto> ${T("auto")}</label>
-      <div style="margin:4px 0 2px;color:#64748b">${T("levels")}</div>
-      <div data-levels style="display:flex;flex-wrap:wrap;gap:2px 10px"></div>
-      <button data-run style="margin-top:6px;width:100%;padding:5px 0;border:0;border-radius:6px;background:#2f8be6;color:#fff;font-weight:700;cursor:pointer">${T("run")}</button>
-      <div data-msg style="margin-top:4px;color:#475569;min-height:16px;white-space:pre-wrap"></div>`;
-    const close = box.querySelector("[data-close]");
-    close.title = T("close");
-    close.onclick = () => { cfg.showPanel = false; saveCfg(); removePanel(); };
-    const auto = box.querySelector("[data-auto]");
-    auto.checked = cfg.auto;
-    auto.onchange = () => { cfg.auto = auto.checked; saveCfg(); if (cfg.auto) kick(); };
-    const lv = box.querySelector("[data-levels]");
-    for (const L of LEVELS) {
-      const lab = document.createElement("label");
-      lab.innerHTML = `<input type="checkbox"> ${L}`;
-      const c = lab.firstElementChild;
-      c.checked = !!cfg.levels[L];
-      c.onchange = () => { cfg.levels[L] = c.checked; saveCfg(); if (cfg.auto) kick(); };
-      lv.appendChild(lab);
-    }
-    msgEl = box.querySelector("[data-msg]");
-    msgEl.textContent = BE_LINE(cfg.lang, last);
-    box.querySelector("[data-run]").onclick = () => runAll();
-    document.body.appendChild(box);
+    const btn = document.createElement("button");
+    btn.id = "be-autodone-panel";
+    btn.type = "button";
+    btn.textContent = "☑ " + BE_T(cfg.lang, "title");
+    btn.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483000;border:0;border-radius:999px;background:#2f8be6;color:#fff;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:8px 14px;font:700 12px/1.5 sans-serif;cursor:pointer";
+    btn.onclick = () => chrome.runtime.sendMessage({ type: "openSide" });
+    document.body.appendChild(btn);
   }
 
   let t;
@@ -235,11 +207,10 @@
     removePanel(); // 用新語言／新設定重畫
     kick();
   });
-  chrome.storage.local.get(["cfg", "last"], (got) => {
+  chrome.storage.local.get(["cfg"], (got) => {
     let old = null; // 1.5.0 嘅設定放喺網站 localStorage，第一次搬過嚟
     try { old = JSON.parse(localStorage.getItem("be_medium_cfg_v1") || "null"); } catch (e) {}
     cfg = BE_MERGE(got.cfg || old);
-    last = got.last || null;
     if (!got.cfg) saveCfg();
     new MutationObserver(kick).observe(document.body, { childList: true, subtree: true });
     kick();

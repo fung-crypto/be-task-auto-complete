@@ -4,7 +4,7 @@
 
 Chrome 插件：在 Best-Estate（`agent.best-estate.jp`）的任务列表，自动把任务勾选为「対応済み」（已完成）。
 
-> **安装前请注意：** 默认开启“自动完成”，四个优先级（HIGHEST／HIGH／MEDIUM／LOW）全部处理。安装后一打开任务列表就会立即开始完成任务。不想这样的话，请马上取消右下角的“自动完成”。
+> **安装前请注意：** 默认开启“自动完成”，四个优先级（HIGHEST／HIGH／MEDIUM／LOW）全部处理。安装后一打开任务列表就会立即开始完成任务。不想这样的话，请马上在侧边栏取消“自动完成”。
 
 ## 安装步骤
 
@@ -42,13 +42,13 @@ Chrome 插件：在 Best-Estate（`agent.best-estate.jp`）的任务列表，自
 
 - 语言：繁體中文／简体中文／日本語／English／Tiếng Việt
 - **打开未完成任务**：跳到 `/tasks?status=pending`
-- 右下角浮窗点 × 关闭后，可在侧边栏重新打开
+- 右下角按钮可在侧边栏关闭或重新显示
 
 ![侧边栏](images/sidebar.png)
 
 ## 常见问题
 
-**看不到浮窗？** 确认网址是 `agent.best-estate.jp/tasks`，再刷新。
+**看不到按钮？** 确认网址是 `agent.best-estate.jp/tasks`，再刷新。
 
 **想停止？** 取消“自动完成”；批量处理中请刷新页面。
 

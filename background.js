@@ -16,3 +16,8 @@
 
 // 撳工具列圖示＝開側邊欄
 chrome.sidePanel?.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
+
+// 網頁上嘅細掣 → 開側邊欄（要喺撳掣嗰下即刻開）
+chrome.runtime.onMessage.addListener((m, sender) => {
+  if (m?.type === "openSide" && sender.tab) chrome.sidePanel.open({ tabId: sender.tab.id }).catch(() => {});
+});

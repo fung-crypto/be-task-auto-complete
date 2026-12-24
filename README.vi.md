@@ -4,7 +4,7 @@
 
 Tiện ích Chrome tự động đánh dấu nhiệm vụ là đã xử lý trong danh sách nhiệm vụ của Best-Estate (`agent.best-estate.jp`). Mặc định màn hình hiển thị tiếng Trung; bạn có thể chọn **Tiếng Việt** ở thanh bên.
 
-> **Đọc trước khi cài:** tính năng tự động hoàn thành được BẬT sẵn cho cả bốn mức (HIGHEST / HIGH / MEDIUM / LOW). Vừa mở danh sách nhiệm vụ là tiện ích bắt đầu hoàn thành ngay. Muốn dừng, bỏ chọn **Tự động hoàn thành** ở bảng góc dưới bên phải.
+> **Đọc trước khi cài:** tính năng tự động hoàn thành được BẬT sẵn cho cả bốn mức (HIGHEST / HIGH / MEDIUM / LOW). Vừa mở danh sách nhiệm vụ là tiện ích bắt đầu hoàn thành ngay. Muốn dừng, bỏ chọn **Tự động hoàn thành** ở thanh bên.
 
 ## Cài đặt từng bước
 
@@ -34,19 +34,19 @@ Tiện ích Chrome tự động đánh dấu nhiệm vụ là đã xử lý tron
 - Chọn **Tự động hoàn thành khi tải / chuyển trang** để xử lý trang hiện tại.
 - Bấm **Hoàn thành tất cả** để xử lý từ trang 1 đến trang cuối.
 
-**Bước 5:** Xem thông báo ở cuối bảng để biết số nhiệm vụ đã hoàn thành hoặc thất bại.
+**Bước 5:** Xem thông báo dưới nút **Hoàn thành tất cả** để biết số nhiệm vụ đã hoàn thành hoặc thất bại.
 
 ## Thanh bên
 
 - Đổi ngôn ngữ: 繁體中文 / 简体中文 / 日本語 / English / Tiếng Việt
 - **Mở nhiệm vụ chưa xử lý:** chuyển đến `/tasks?status=pending`
-- Đóng bảng trên trang bằng nút ×, bật lại ngay tại thanh bên
+- Ẩn hoặc hiện nút trên trang ngay tại thanh bên
 
 ![Thanh bên](images/sidebar.png)
 
 ## Khắc phục sự cố
 
-**Không thấy bảng:** kiểm tra địa chỉ là `agent.best-estate.jp/tasks` rồi tải lại trang.
+**Không thấy nút:** kiểm tra địa chỉ là `agent.best-estate.jp/tasks` rồi tải lại trang.
 
 **Muốn dừng:** bỏ chọn **Tự động hoàn thành**. Nếu đang chạy "Hoàn thành tất cả", hãy tải lại trang.
 
