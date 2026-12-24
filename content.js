@@ -3,7 +3,8 @@
 //   要再撳「対応済みにする」先真正完成。每一步：撳勾 → 等確認框 → 撳確認 →
 //   等確認框收埋 → 核對該任務真係變成已完成 → 先記錄為己做過。
 (() => {
-  const DONE_KEY = "be_medium_autodone_v1";
+  const DONE_KEY = "be_medium_autodone_v2";
+  const DONE_TTL = 10 * 60 * 1000; // 剛完成嘅任務 10 分鐘內唔再自動剔（俾你有時間取消返）
   const CFG_KEY = "be_medium_cfg_v1";
   const LEVELS = ["HIGHEST", "HIGH", "MEDIUM", "LOW"];
   const RE = /[【\[]\s*(HIGHEST|HIGH|MEDIUM|LOW)\s*[】\]]/i;
@@ -14,10 +15,16 @@
   let cfg = null;
   const saveCfg = () => chrome.storage.local.set({ cfg });
 
-  const done = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]"));
+  // done：任務內容 → 完成時間。過咗 10 分鐘就唔記，之後出現一模一樣嘅新任務照做
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(DONE_KEY) || "{}") || {}; } catch (e) {}
   const tried = new Map();
-  const saveDone = () => localStorage.setItem(DONE_KEY, JSON.stringify([...done].slice(-3000)));
-
+  const recentlyDone = (s) => Date.now() - (done[s] || 0) < DONE_TTL;
+  const markDone = (s) => {
+    done[s] = Date.now();
+    for (const k in done) if (!recentlyDone(k)) delete done[k];
+    localStorage.setItem(DONE_KEY, JSON.stringify(done));
+  };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function waitFor(fn, timeout, step = 120) {
     const t0 = Date.now();
@@ -42,8 +49,8 @@
   const onTasks = () => location.pathname.replace(/\/+$/, "").startsWith("/tasks");
   const dialogOpen = () => document.querySelector('[role="alertdialog"], [role="dialog"]');
 
-  // manual＝手動模式：唔理「已做過」記錄，用本輪嘅 seen 防止死循環
-  function findTarget(manual, seen) {
+  // manual＝手動模式：唔理「已做過」記錄；只係跳過本輪已經失敗兩次嘅（防死循環）
+  function findTarget(manual, failed) {
     if (!onTasks()) return null;
     if (dialogOpen()) return null;
     for (const row of document.querySelectorAll("tbody tr")) {
@@ -53,9 +60,9 @@
       if (!lv || !cfg.levels[lv]) continue;
       const s = sig(row);
       if (manual) {
-        if (seen.has(s)) continue;
+        if ((failed.get(s) || 0) >= 2) continue;
       } else {
-        if (done.has(s) || (tried.get(s) || 0) >= MAX_TRY) continue;
+        if (recentlyDone(s) || (tried.get(s) || 0) >= MAX_TRY) continue;
       }
       return { cb, s };
     }
@@ -67,6 +74,10 @@
   // 完成一個任務；返回 true＝已確認完成
   async function completeOne(t) {
     const { cb, s } = t;
+    // 同內容嘅任務可能唔止一個：用「未完成嘅數目少咗」去判斷，唔好淨係睇內容仲喺唔喺度
+    const openSame = () => [...document.querySelectorAll("tbody tr")].filter((r) =>
+      sig(r) === s && r.querySelector('[role="checkbox"]')?.getAttribute("aria-checked") === "false").length;
+    const before = openSame();
     cb.click();
     const dlg = await waitFor(() => {
       const d = dialogOpen();
@@ -81,17 +92,13 @@
     }
     btn.click();
     await waitFor(() => !dialogOpen(), 6000);
-    const ok = await waitFor(() => {
-      for (const row of document.querySelectorAll("tbody tr")) {
-        if (sig(row) !== s) continue;
-        const c = row.querySelector('[role="checkbox"]');
-        if (!c) return true;
-        return c.getAttribute("aria-checked") === "true" ? true : null;
-      }
-      return true;
-    }, 5000);
-    if (ok) { done.add(s); saveDone(); }
-    return !!ok;
+    // 列表重畫會令舊勾選框消失，所以「個框唔見咗」唔算完成
+    const sameRow = () => cb.isConnected && sig(cb.closest("tr")) === s;
+    const ok = await waitFor(() => (sameRow() && cb.getAttribute("aria-checked") === "true") || openSame() < before, 5000);
+    // 仲有一模一樣嘅未做，就唔好記做「做過」，否則自動模式會跳過佢
+    if (ok) { tried.delete(s); if (openSame() === 0) markDone(s); }
+    if (ok) return true;
+    return sameRow() ? false : null; // null＝睇唔清（列表重畫咗），之後搵返佢再做
   }
 
   // ---- 狀態訊息（記低 key＋數字，換語言都睇得明）----
@@ -132,8 +139,8 @@
     if (busy) { status("busy"); return; }
     busy = true;
     stopped = false;
-    const seen = new Set();
-    let ok = 0, fail = 0, pages = 1;
+    const failed = new Map();
+    let ok = 0, pages = 1;
     const pageBtn = (name) => [...document.querySelectorAll("button,a,[role=button]")].find((b) =>
       (b.getAttribute("aria-label") || b.innerText || "").trim().toLowerCase().includes(name));
     const usable = (b) => b && !b.disabled && b.getAttribute("aria-disabled") !== "true";
@@ -146,28 +153,44 @@
       await sleep(500);
       return !!changed;
     }
+    // 等列表靜止 2.5 秒（最多 12 秒）：剔完嘅任務消失、後面補上嚟要時間
+    async function settle() {
+      let key = rowsKey(), since = Date.now();
+      const t0 = since;
+      while (!stopped && Date.now() - since < 2500 && Date.now() - t0 < 12000) {
+        await sleep(200);
+        const k = rowsKey();
+        if (k !== key) { key = k; since = Date.now(); }
+      }
+    }
     try {
-      // 先返去第一頁
-      const first = pageBtn("最初のページ") || pageBtn("go to first page");
-      if (usable(first)) { status("first"); await go(first); }
-      for (let guard = 0; guard < 100; guard++) {
-        for (;;) {
-          if (stopped) break;
-          const t = findTarget(true, seen);
-          if (!t) break;
-          seen.add(t.s);
-          status("page", pages, ok);
-          (await completeOne(t)) ? ok++ : fail++;
-          await sleep(250);
+      // 一輪做完仲有嘢做過（任務會向前移），就由第 1 頁再查一輪，直到冇漏
+      for (let pass = 0; pass < 10 && !stopped; pass++) {
+        const first = pageBtn("最初のページ") || pageBtn("go to first page");
+        if (usable(first)) { status("first"); await go(first); }
+        const okBefore = ok;
+        pages = 1;
+        for (let guard = 0; guard < 100 && !stopped; guard++) {
+          for (let n = 0; n < 500 && !stopped; n++) {
+            let t = findTarget(true, failed);
+            if (!t) { await settle(); if (stopped) break; t = findTarget(true, failed); }
+            if (!t) break;
+            status("page", pages, ok);
+            const r = await completeOne(t);
+            if (r) { ok++; failed.delete(t.s); }
+            else if (r === false) failed.set(t.s, (failed.get(t.s) || 0) + 1);
+            await sleep(250);
+          }
+          const next = pageBtn("次のページ") || pageBtn("go to next page");
+          if (stopped || !usable(next)) break;
+          status("next", pages, ok);
+          if (!(await go(next))) break;
+          pages++;
         }
-        if (stopped) break;
-        const next = pageBtn("次のページ") || pageBtn("go to next page");
-        if (!usable(next)) break;
-        status("next", pages, ok);
-        if (!(await go(next))) break;
-        pages++;
+        if (ok === okBefore || pages === 1) break;
       }
     } finally { busy = false; }
+    const fail = failed.size;
     if (stopped) status("stopped", ok);
     else status(fail ? "doneFail" : "done", ok, pages, fail);
     setTimeout(kick, 300);
