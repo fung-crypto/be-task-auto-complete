@@ -14,6 +14,8 @@ Chrome 插件：喺 Best-Estate（`agent.best-estate.jp`）嘅任務一覽頁，
 **第 2 步：解壓**
 喺「下載」資料夾右撳個 ZIP → **全部解壓縮** → **解壓縮**。（Mac：雙擊個 ZIP 就解壓。）解壓後個資料夾放喺固定位置，唔好刪、唔好搬（Chrome 係直接讀佢）。
 
+![插件頁：1 開發人員模式、2 載入未封裝項目、3 裝好嘅插件](images/extensions.png)
+
 **第 3 步：開插件頁**
 Chrome 網址列輸入 `chrome://extensions`，撳 Enter。
 
@@ -31,6 +33,8 @@ Chrome 網址列輸入 `chrome://extensions`，撳 Enter。
 **第 1 步：** 登入 Best-Estate，打開任務一覽頁（`/tasks`）。已經開住就撳 F5（Mac 撳 ⌘R）。
 
 **第 2 步：** 睇右下角「任務自動完成」面板。
+
+![右下角面板](images/panel.png)
 
 **第 3 步：** 喺「處理嘅等級」取消唔想自動完成嘅等級。
 
