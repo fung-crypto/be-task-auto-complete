@@ -11,6 +11,8 @@ Best-Estate（`agent.best-estate.jp`）のタスク一覧で、タスクを自�
 **手順1：ダウンロード**
 この GitHub ページの緑色の **Code** ボタン → **Download ZIP** をクリックします。
 
+**[⬇ ZIP を直接ダウンロード](https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip)**（ログイン不要）
+
 <img src="images/download.png" alt="1 Code → 2 Download ZIP をクリック" width="480">
 
 **手順2：解凍**

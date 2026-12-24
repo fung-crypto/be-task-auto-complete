@@ -10,6 +10,8 @@ A Chrome extension that automatically marks tasks as done on the Best-Estate (`a
 
 **Step 1: Download.** On this GitHub page, click the green **Code** button → **Download ZIP**.
 
+**[⬇ Download ZIP directly](https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip)** (no sign-in needed)
+
 <img src="images/download.png" alt="Click 1 Code, then 2 Download ZIP" width="480">
 
 **Step 2: Unzip.** Right-click the ZIP → **Extract All** → **Extract**. (Mac: double-click the ZIP.) Keep the folder where it is; Chrome reads it directly, so do not delete or move it.

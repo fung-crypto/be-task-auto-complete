@@ -11,6 +11,8 @@ Chrome 擴充功能：在 Best-Estate（`agent.best-estate.jp`）的任務列表
 **步驟 1：下載**
 在這個 GitHub 頁面按綠色 **Code** 按鈕 → **Download ZIP**。
 
+**[⬇ 直接下載 ZIP](https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip)**（按一下就下載，不用登入）
+
 <img src="images/download.png" alt="按 1 Code → 2 Download ZIP" width="480">
 
 **步驟 2：解壓縮**

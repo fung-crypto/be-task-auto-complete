@@ -11,6 +11,8 @@ Chrome 插件：在 Best-Estate（`agent.best-estate.jp`）的任务列表，自
 **第 1 步：下载**
 在这个 GitHub 页面点绿色 **Code** 按钮 → **Download ZIP**。
 
+**[⬇ 直接下载 ZIP](https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip)**（点一下即下载，无需登录）
+
 <img src="images/download.png" alt="点 1 Code → 2 Download ZIP" width="480">
 
 **第 2 步：解压**
