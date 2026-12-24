@@ -11,6 +11,8 @@ Chrome 插件：在 Best-Estate（`agent.best-estate.jp`）的任务列表，自
 **第 1 步：下载**
 在这个 GitHub 页面点绿色 **Code** 按钮 → **Download ZIP**。
 
+<img src="images/download.png" alt="点 1 Code → 2 Download ZIP" width="480">
+
 **第 2 步：解压**
 右键 ZIP → **全部解压缩**。（Mac：双击 ZIP。）解压后的文件夹请放在固定位置，不要删除或移动（Chrome 会直接读取它）。
 

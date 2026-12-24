@@ -10,6 +10,8 @@ Tiện ích Chrome tự động đánh dấu nhiệm vụ là đã xử lý tron
 
 **Bước 1: Tải về.** Trên trang GitHub này, bấm nút xanh **Code** → **Download ZIP**.
 
+<img src="images/download.png" alt="Bấm 1 Code → 2 Download ZIP" width="480">
+
 **Bước 2: Giải nén.** Bấm chuột phải vào tệp ZIP → **Extract All** → **Extract**. (Mac: bấm đúp vào tệp ZIP.) Để thư mục ở chỗ cố định, không xóa hay di chuyển vì Chrome đọc trực tiếp từ đó.
 
 ![Trang tiện ích: 1 Chế độ nhà phát triển, 2 Tải tiện ích đã giải nén, 3 tiện ích đã cài](images/extensions.png)

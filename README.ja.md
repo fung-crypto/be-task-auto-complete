@@ -11,6 +11,8 @@ Best-Estate（`agent.best-estate.jp`）のタスク一覧で、タスクを自�
 **手順1：ダウンロード**
 この GitHub ページの緑色の **Code** ボタン → **Download ZIP** をクリックします。
 
+<img src="images/download.png" alt="1 Code → 2 Download ZIP をクリック" width="480">
+
 **手順2：解凍**
 ZIP を右クリック → **すべて展開** → **展開**。（Mac：ZIP をダブルクリックします。）展開したフォルダは削除・移動しないでください（Chrome が直接読み込みます）。
 

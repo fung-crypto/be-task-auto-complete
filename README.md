@@ -11,6 +11,8 @@ Chrome 擴充功能：在 Best-Estate（`agent.best-estate.jp`）的任務列表
 **步驟 1：下載**
 在這個 GitHub 頁面按綠色 **Code** 按鈕 → **Download ZIP**。
 
+<img src="images/download.png" alt="按 1 Code → 2 Download ZIP" width="480">
+
 **步驟 2：解壓縮**
 在 ZIP 上按右鍵 → **解壓縮全部**。（Mac：按兩下 ZIP。）解壓縮後的資料夾請放在固定位置，不要刪除或移動（Chrome 會直接讀取它）。
 
