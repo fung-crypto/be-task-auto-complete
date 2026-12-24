@@ -1,5 +1,9 @@
 [繁體中文](README.md) ｜ [简体中文](README.zh-CN.md) ｜ [日本語](README.ja.md) ｜ **English** ｜ [Tiếng Việt](README.vi.md)
 
+## [⬇ Download the extension (ZIP)](https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip)
+
+https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip
+
 # BE Task Auto-Complete
 
 A Chrome extension that automatically marks tasks as done on the Best-Estate (`agent.best-estate.jp`) task list. The screen is in Chinese by default; choose English in the sidebar. Chinese labels are shown in brackets.

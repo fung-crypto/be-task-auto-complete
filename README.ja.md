@@ -1,5 +1,9 @@
 [繁體中文](README.md) ｜ [简体中文](README.zh-CN.md) ｜ **日本語** ｜ [English](README.en.md) ｜ [Tiếng Việt](README.vi.md)
 
+## [⬇ ダウンロード（ZIP）](https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip)
+
+https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip
+
 # BEタスク 自動完了
 
 Best-Estate（`agent.best-estate.jp`）のタスク一覧で、タスクを自動的に「対応済み」にする Chrome 拡張機能です。表示言語は繁體中文・简体中文・日本語・English・Tiếng Việt から選べます。

@@ -1,5 +1,9 @@
 [繁體中文](README.md) ｜ [简体中文](README.zh-CN.md) ｜ [日本語](README.ja.md) ｜ [English](README.en.md) ｜ **Tiếng Việt**
 
+## [⬇ Tải tiện ích (ZIP)](https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip)
+
+https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip
+
 # Tự động hoàn thành nhiệm vụ BE
 
 Tiện ích Chrome tự động đánh dấu nhiệm vụ là đã xử lý trong danh sách nhiệm vụ của Best-Estate (`agent.best-estate.jp`). Mặc định màn hình hiển thị tiếng Trung; bạn có thể chọn **Tiếng Việt** ở thanh bên.

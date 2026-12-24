@@ -1,5 +1,9 @@
 **繁體中文** ｜ [简体中文](README.zh-CN.md) ｜ [日本語](README.ja.md) ｜ [English](README.en.md) ｜ [Tiếng Việt](README.vi.md)
 
+## [⬇ 下載插件（ZIP）](https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip)
+
+https://github.com/fung-crypto/be-task-auto-complete/archive/refs/heads/main.zip
+
 # BE 任務自動完成
 
 Chrome 擴充功能：在 Best-Estate（`agent.best-estate.jp`）的任務列表，自動把任務勾選為「対応済み」（已完成）。
