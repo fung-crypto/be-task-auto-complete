@@ -10,13 +10,9 @@
   const CONFIRM_TEXT = "対応済みにする";
   const MAX_TRY = 3;
 
-  // 設定：auto＝自動開關；levels＝邊啲等級會被處理（自動＋手動共用）
-  const defCfg = { auto: true, levels: { HIGHEST: true, HIGH: true, MEDIUM: true, LOW: true } };
-  let cfg;
-  try { cfg = JSON.parse(localStorage.getItem(CFG_KEY) || "null"); } catch (e) { cfg = null; }
-  cfg = Object.assign({}, defCfg, cfg || {});
-  cfg.levels = Object.assign({}, defCfg.levels, cfg.levels || {});
-  const saveCfg = () => localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  // 設定存喺 chrome.storage（同側邊欄共用）；未讀到之前唔做任何嘢
+  let cfg = null;
+  const saveCfg = () => chrome.storage.local.set({ cfg });
 
   const done = new Set(JSON.parse(localStorage.getItem(DONE_KEY) || "[]"));
   const tried = new Map();
@@ -98,14 +94,14 @@
     return !!ok;
   }
 
-  // ---- 狀態訊息（面板底部，並記住上次結果）----
-  const LAST_KEY = "be_medium_last_v1";
-  let msgEl = null;
+  // ---- 狀態訊息（記低 key＋數字，換語言都睇得明）----
+  let msgEl = null, last = null;
   const stamp = () => { const d = new Date(); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
-  function status(m) {
-    const line = `${stamp()} ${m}`;
-    if (msgEl) msgEl.textContent = line;
-    try { localStorage.setItem(LAST_KEY, line); } catch (e) {}
+  const setText = (el, v) => { if (el && el.textContent !== v) el.textContent = v; };
+  function status(key, ...args) {
+    last = { at: stamp(), key, args };
+    setText(msgEl, BE_LINE(cfg.lang, last));
+    chrome.storage.local.set({ last });
   }
   // 現時第幾頁：數字掣入面 class 同其他唔同嘅就係現頁（搵唔到就 ?）
   function curPage() {
@@ -115,13 +111,13 @@
 
   let autoCount = 0, lastIdleKey = "";
   async function autoOne() {
-    if (busy || !cfg.auto || !onTasks()) return;
+    if (!cfg || busy || !cfg.auto || !onTasks()) return;
     const t = findTarget(false);
     if (!t) {
       const k = [...document.querySelectorAll("tbody tr")].map(sig).join("¦");
       if (k && k !== lastIdleKey && !dialogOpen()) {
         lastIdleKey = k;
-        status(`自動檢查：第 ${curPage()} 頁冇需要完成嘅任務`);
+        status("idle", curPage());
       }
       return;
     }
@@ -129,16 +125,15 @@
     tried.set(t.s, (tried.get(t.s) || 0) + 1);
     try {
       const pg = curPage();
-      status(`自動處理中（第 ${pg} 頁）…`);
-      if (await completeOne(t)) { autoCount++; status(`自動完成：第 ${pg} 頁已完成 ${autoCount} 個（今次載入累計）`); }
-      else status(`自動處理失敗（第 ${pg} 頁），稍後重試`);
+      status("autoRun", pg);
+      if (await completeOne(t)) { autoCount++; status("autoOk", pg, autoCount); }
+      else status("autoFail", pg);
     } finally { busy = false; lastIdleKey = ""; setTimeout(kick, 300); }
   }
 
   async function runAll() {
-    const setMsg = status;
-    if (!onTasks()) return;
-    if (busy) { setMsg("處理緊，請稍等…"); return; }
+    if (!cfg || !onTasks()) return;
+    if (busy) { status("busy"); return; }
     busy = true;
     const seen = new Set();
     let ok = 0, fail = 0, pages = 1;
@@ -157,40 +152,47 @@
     try {
       // 先返去第一頁
       const first = pageBtn("最初のページ") || pageBtn("go to first page");
-      if (usable(first)) { setMsg("返去第 1 頁…"); await go(first); }
+      if (usable(first)) { status("first"); await go(first); }
       for (let guard = 0; guard < 100; guard++) {
         for (;;) {
           const t = findTarget(true, seen);
           if (!t) break;
           seen.add(t.s);
-          setMsg(`第 ${pages} 頁處理中… 已完成 ${ok} 個`);
+          status("page", pages, ok);
           (await completeOne(t)) ? ok++ : fail++;
           await sleep(250);
         }
         const next = pageBtn("次のページ") || pageBtn("go to next page");
         if (!usable(next)) break;
-        setMsg(`第 ${pages} 頁完成，翻去下一頁… 已完成 ${ok} 個`);
+        status("next", pages, ok);
         if (!(await go(next))) break;
         pages++;
       }
     } finally { busy = false; }
-    setMsg(`完成 ${ok} 個${fail ? `，失敗 ${fail} 個` : ""}（手動：第 1–${pages} 頁）`);
+    status(fail ? "doneFail" : "done", ok, pages, fail);
     setTimeout(kick, 300);
   }
 
-  // ---- 面板 ----
+  // ---- 浮窗（可以撳 × 關，喺側邊欄再開返）----
+  const removePanel = () => { document.getElementById("be-autodone-panel")?.remove(); msgEl = null; };
   function buildPanel() {
+    if (!cfg.showPanel) return removePanel();
     if (document.getElementById("be-autodone-panel")) return;
+    const T = (k) => BE_T(cfg.lang, k);
     const box = document.createElement("div");
     box.id = "be-autodone-panel";
     box.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:2147483000;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.18);padding:8px 10px;font:12px/1.5 sans-serif;color:#1e293b;width:200px";
     box.innerHTML = `
-      <div style="font-weight:700;margin-bottom:4px">任務自動完成</div>
-      <label style="display:block"><input type="checkbox" data-auto> 自動完成（載入／換頁時）</label>
-      <div style="margin:4px 0 2px;color:#64748b">處理嘅等級：</div>
+      <button data-close style="float:right;border:0;background:none;font-size:16px;line-height:1;cursor:pointer;color:#64748b">×</button>
+      <div style="font-weight:700;margin-bottom:4px">${T("title")}</div>
+      <label style="display:block"><input type="checkbox" data-auto> ${T("auto")}</label>
+      <div style="margin:4px 0 2px;color:#64748b">${T("levels")}</div>
       <div data-levels style="display:flex;flex-wrap:wrap;gap:2px 10px"></div>
-      <button data-run style="margin-top:6px;width:100%;padding:5px 0;border:0;border-radius:6px;background:#2f8be6;color:#fff;font-weight:700;cursor:pointer">一鍵全部完成</button>
-      <div data-msg style="margin-top:4px;color:#475569;min-height:16px"></div>`;
+      <button data-run style="margin-top:6px;width:100%;padding:5px 0;border:0;border-radius:6px;background:#2f8be6;color:#fff;font-weight:700;cursor:pointer">${T("run")}</button>
+      <div data-msg style="margin-top:4px;color:#475569;min-height:16px;white-space:pre-wrap"></div>`;
+    const close = box.querySelector("[data-close]");
+    close.title = T("close");
+    close.onclick = () => { cfg.showPanel = false; saveCfg(); removePanel(); };
     const auto = box.querySelector("[data-auto]");
     auto.checked = cfg.auto;
     auto.onchange = () => { cfg.auto = auto.checked; saveCfg(); if (cfg.auto) kick(); };
@@ -203,10 +205,8 @@
       c.onchange = () => { cfg.levels[L] = c.checked; saveCfg(); if (cfg.auto) kick(); };
       lv.appendChild(lab);
     }
-    const msg = box.querySelector("[data-msg]");
-    msgEl = msg;
-    msg.style.whiteSpace = "pre-wrap";
-    msg.textContent = localStorage.getItem(LAST_KEY) || "（未有紀錄）";
+    msgEl = box.querySelector("[data-msg]");
+    msgEl.textContent = BE_LINE(cfg.lang, last);
     box.querySelector("[data-run]").onclick = () => runAll();
     document.body.appendChild(box);
   }
@@ -215,10 +215,33 @@
   const kick = () => {
     clearTimeout(t);
     t = setTimeout(() => {
-      if (!onTasks()) { document.getElementById("be-autodone-panel")?.remove(); msgEl = null; return; }
+      if (!cfg) return;
+      if (!onTasks()) return removePanel();
       buildPanel(); autoOne();
     }, 400);
   };
-  new MutationObserver(kick).observe(document.body, { childList: true, subtree: true });
-  kick();
+
+  chrome.runtime.onMessage.addListener((m, sender, reply) => {
+    if (m?.type !== "runAll") return;
+    const ok = !!cfg && onTasks();
+    if (ok) runAll();
+    reply({ ok });
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local" || !changes.cfg) return;
+    const next = BE_MERGE(changes.cfg.newValue);
+    if (JSON.stringify(next) === JSON.stringify(cfg)) return;
+    cfg = next;
+    removePanel(); // 用新語言／新設定重畫
+    kick();
+  });
+  chrome.storage.local.get(["cfg", "last"], (got) => {
+    let old = null; // 1.5.0 嘅設定放喺網站 localStorage，第一次搬過嚟
+    try { old = JSON.parse(localStorage.getItem("be_medium_cfg_v1") || "null"); } catch (e) {}
+    cfg = BE_MERGE(got.cfg || old);
+    last = got.last || null;
+    if (!got.cfg) saveCfg();
+    new MutationObserver(kick).observe(document.body, { childList: true, subtree: true });
+    kick();
+  });
 })();

@@ -2,7 +2,7 @@
 
 # BE Task Auto-Complete
 
-A Chrome extension that automatically marks tasks as done on the Best-Estate (`agent.best-estate.jp`) task list. The on-screen panel is in Chinese; this guide gives the English meaning first and the on-screen text in brackets, so you can match it.
+A Chrome extension that automatically marks tasks as done on the Best-Estate (`agent.best-estate.jp`) task list. The screen is in Chinese by default; choose English in the sidebar. Chinese labels are shown in brackets.
 
 > **Read before installing:** auto-complete is ON by default for all four levels (HIGHEST / HIGH / MEDIUM / LOW). It starts completing tasks as soon as you open the task list. To stop this, untick **Auto-complete** (自動完成) in the bottom-right panel.
 
@@ -38,6 +38,17 @@ A Chrome extension that automatically marks tasks as done on the Best-Estate (`a
 
 **Step 5:** Read the message at the bottom of the panel. **Completed N** (完成 N 個) means N tasks were completed; **Failed** (失敗) shows failures. If any failed, click the button again.
 
+## Sidebar
+
+Click the extension icon in the toolbar to open it (if you cannot see the icon, pick it from the puzzle-piece button).
+
+- Switch language: 中文 / 日本語 / English (the panel on the page follows)
+- **Open pending tasks** goes to `/tasks?status=pending`
+- Change auto-complete and levels, or click **Complete all**
+- Close the panel on the page with ×, and turn it back on here
+
+![Sidebar](images/sidebar.png)
+
 ## Troubleshooting
 
 **No panel:** check the address is `agent.best-estate.jp/tasks`, then reload.
@@ -52,4 +63,4 @@ Overwrite the same folder with the new files. The extension checks the version e
 
 ## Permissions
 
-Runs only on `agent.best-estate.jp` and uses only the `alarms` permission (version check). It sends no data anywhere else.
+Runs only on `agent.best-estate.jp` and uses the `alarms` (version check), `storage` (settings) and `sidePanel` (sidebar) permissions. It sends no data anywhere else.

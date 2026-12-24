@@ -13,3 +13,6 @@
     check();
   } catch (e) {}
 })();
+
+// 撳工具列圖示＝開側邊欄
+chrome.sidePanel?.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});

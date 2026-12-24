@@ -44,6 +44,17 @@ Chrome 網址列輸入 `chrome://extensions`，撳 Enter。
 
 **第 5 步：** 睇面板底部訊息，出「完成 N 個」就做完；有「失敗」就再撳一次。
 
+## 側邊欄
+
+撳工具列嘅插件圖示就開側邊欄（搵唔到圖示就撳「拼圖」掣揀佢）。入面可以：
+
+- 揀語言：中文／日本語／English（浮窗會跟住轉）
+- **打開未完成任務**：跳去 `/tasks?status=pending`
+- 改自動完成同等級、撳「一鍵全部完成」
+- 剔「顯示浮窗」：浮窗撳 × 關咗之後喺呢度開返
+
+![側邊欄](images/sidebar.png)
+
 ## 面板項目
 
 | 項目 | 作用 |
@@ -75,4 +86,4 @@ Chrome 網址列輸入 `chrome://extensions`，撳 Enter。
 
 ## 權限
 
-只喺 `agent.best-estate.jp` 運作；只用 `alarms` 權限（檢查版本）。唔會將任何資料傳去外面。
+只喺 `agent.best-estate.jp` 運作；權限：`alarms`（檢查版本）、`storage`（記住設定）、`sidePanel`（側邊欄）。唔會將任何資料傳去外面。
