@@ -50,7 +50,7 @@ Tiện ích Chrome tự động đánh dấu nhiệm vụ là đã xử lý tron
 
 **Không thấy nút:** kiểm tra địa chỉ là `agent.best-estate.jp/tasks` rồi tải lại trang.
 
-**Muốn dừng:** bỏ chọn **Tự động hoàn thành**. Nếu đang chạy "Hoàn thành tất cả", hãy tải lại trang.
+**Muốn dừng:** bấm nút đỏ **■ Dừng** ở thanh bên. Tiện ích dừng xử lý và tắt tự động hoàn thành (nhiệm vụ đang làm vẫn hoàn tất).
 
 ## Cập nhật và quyền
 

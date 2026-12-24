@@ -34,6 +34,8 @@
     if (tab?.url?.startsWith("https://agent.best-estate.jp/")) chrome.tabs.update(tab.id, { url: PENDING });
     else chrome.tabs.create({ url: PENDING });
   };
+  // 停止：熄自動完成，同時叫任務頁停低「一鍵全部完成」
+  $("stop").onclick = () => { cfg.auto = false; chrome.storage.local.set({ cfg, stopAt: Date.now() }); render(); };
   $("run").onclick = async () => {
     const tab = await activeTab();
     let ok = false;

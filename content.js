@@ -62,7 +62,7 @@
     return null;
   }
 
-  let busy = false;
+  let busy = false, stopped = false; // stopped＝撳咗「停止」
 
   // 完成一個任務；返回 true＝已確認完成
   async function completeOne(t) {
@@ -131,6 +131,7 @@
     if (!cfg || !onTasks()) return;
     if (busy) { status("busy"); return; }
     busy = true;
+    stopped = false;
     const seen = new Set();
     let ok = 0, fail = 0, pages = 1;
     const pageBtn = (name) => [...document.querySelectorAll("button,a,[role=button]")].find((b) =>
@@ -151,6 +152,7 @@
       if (usable(first)) { status("first"); await go(first); }
       for (let guard = 0; guard < 100; guard++) {
         for (;;) {
+          if (stopped) break;
           const t = findTarget(true, seen);
           if (!t) break;
           seen.add(t.s);
@@ -158,6 +160,7 @@
           (await completeOne(t)) ? ok++ : fail++;
           await sleep(250);
         }
+        if (stopped) break;
         const next = pageBtn("次のページ") || pageBtn("go to next page");
         if (!usable(next)) break;
         status("next", pages, ok);
@@ -165,7 +168,8 @@
         pages++;
       }
     } finally { busy = false; }
-    status(fail ? "doneFail" : "done", ok, pages, fail);
+    if (stopped) status("stopped", ok);
+    else status(fail ? "doneFail" : "done", ok, pages, fail);
     setTimeout(kick, 300);
   }
 
@@ -200,7 +204,9 @@
     reply({ ok });
   });
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== "local" || !changes.cfg) return;
+    if (area !== "local") return;
+    if (changes.stopAt) { stopped = true; if (!busy) status("stopped", 0); } // 撳緊嗰個任務會做埋先停
+    if (!changes.cfg) return;
     const next = BE_MERGE(changes.cfg.newValue);
     if (JSON.stringify(next) === JSON.stringify(cfg)) return;
     cfg = next;

@@ -53,7 +53,7 @@ Click the extension icon in the toolbar to open it (if you cannot see the icon, 
 
 **No button:** check the address is `agent.best-estate.jp/tasks`, then reload.
 
-**To stop:** untick **Auto-complete** (自動完成). If the "complete all" run is in progress, reload the page.
+**To stop:** click the red **■ Stop** button in the sidebar. It stops the run and turns auto-complete off (the task in progress still finishes).
 
 **Stops working after a site update:** the extension relies on the page's checkboxes and Japanese button text, so it may need updating.
 

@@ -1,7 +1,7 @@
 // 三語字串（浮窗同側邊欄共用）
 globalThis.BE_I18N = {
   zh: {
-    title: "任務自動完成", auto: "自動完成（載入／換頁時）", levels: "要處理的優先度：", run: "一鍵全部完成",
+    title: "任務自動完成", auto: "自動完成（載入／換頁時）", levels: "要處理的優先度：", run: "一鍵全部完成", stop: "■ 停止", stopped: "已停止（本次已完成 {0} 個），自動完成已關閉",
     none: "（尚無紀錄）", showPanel: "在網頁右下角顯示開啟側邊欄的按鈕", open: "開啟未完成任務", lang: "語言",
     noTab: "請先開啟任務列表（按上方「開啟未完成任務」），再試一次",
     idle: "自動檢查：第 {0} 頁沒有需要完成的任務", autoRun: "自動處理中（第 {0} 頁）…",
@@ -11,7 +11,7 @@ globalThis.BE_I18N = {
     doneFail: "已完成 {0} 個，失敗 {2} 個（手動：第 1–{1} 頁）",
   },
   cn: {
-    title: "任务自动完成", auto: "自动完成（载入／翻页时）", levels: "要处理的优先级：", run: "一键全部完成",
+    title: "任务自动完成", auto: "自动完成（载入／翻页时）", levels: "要处理的优先级：", run: "一键全部完成", stop: "■ 停止", stopped: "已停止（本次已完成 {0} 个），自动完成已关闭",
     none: "（暂无记录）", showPanel: "在网页右下角显示打开侧边栏的按钮", open: "打开未完成任务", lang: "语言",
     noTab: "请先打开任务列表（点上方“打开未完成任务”），再试一次",
     idle: "自动检查：第 {0} 页没有需要完成的任务", autoRun: "自动处理中（第 {0} 页）…",
@@ -21,7 +21,7 @@ globalThis.BE_I18N = {
     doneFail: "已完成 {0} 个，失败 {2} 个（手动：第 1–{1} 页）",
   },
   ja: {
-    title: "タスク自動完了", auto: "自動完了（読み込み・ページ切替時）", levels: "対象の優先度：", run: "すべて完了にする",
+    title: "タスク自動完了", auto: "自動完了（読み込み・ページ切替時）", levels: "対象の優先度：", run: "すべて完了にする", stop: "■ 停止", stopped: "停止しました（今回{0}件完了）。自動完了はオフです",
     none: "（記録なし）", showPanel: "ページ右下にサイドバーを開くボタンを表示", open: "未対応タスクを開く", lang: "言語",
     noTab: "先にタスク一覧を開いてください（上の「未対応タスクを開く」）",
     idle: "自動確認：{0}ページ目に対象タスクはありません", autoRun: "自動処理中（{0}ページ目）…",
@@ -31,7 +31,7 @@ globalThis.BE_I18N = {
     doneFail: "{0}件完了、{2}件失敗（手動：1～{1}ページ）",
   },
   en: {
-    title: "Task Auto-Complete", auto: "Auto-complete on load / page change", levels: "Levels to process:", run: "Complete all",
+    title: "Task Auto-Complete", auto: "Auto-complete on load / page change", levels: "Levels to process:", run: "Complete all", stop: "■ Stop", stopped: "Stopped ({0} completed this run). Auto-complete is off",
     none: "(no record yet)", showPanel: "Show the sidebar button at the bottom right of the page", open: "Open pending tasks", lang: "Language",
     noTab: "Open the task list first (use “Open pending tasks” above), then try again",
     idle: "Auto check: nothing to complete on page {0}", autoRun: "Working (page {0})…",
@@ -41,7 +41,7 @@ globalThis.BE_I18N = {
     doneFail: "Completed {0}, failed {2} (manual: pages 1–{1})",
   },
   vi: {
-    title: "Tự động hoàn thành nhiệm vụ", auto: "Tự động hoàn thành khi tải / chuyển trang", levels: "Mức ưu tiên cần xử lý:", run: "Hoàn thành tất cả",
+    title: "Tự động hoàn thành nhiệm vụ", auto: "Tự động hoàn thành khi tải / chuyển trang", levels: "Mức ưu tiên cần xử lý:", run: "Hoàn thành tất cả", stop: "■ Dừng", stopped: "Đã dừng (đã hoàn thành {0}). Tự động hoàn thành đã tắt",
     none: "(chưa có lịch sử)", showPanel: "Hiện nút mở thanh bên ở góc dưới bên phải trang", open: "Mở nhiệm vụ chưa xử lý", lang: "Ngôn ngữ",
     noTab: "Hãy mở danh sách nhiệm vụ trước (bấm “Mở nhiệm vụ chưa xử lý” ở trên), rồi thử lại",
     idle: "Tự kiểm tra: trang {0} không có nhiệm vụ cần hoàn thành", autoRun: "Đang xử lý (trang {0})…",
