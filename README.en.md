@@ -1,4 +1,4 @@
-[中文](README.md) ｜ [日本語](README.ja.md) ｜ **English**
+[繁體中文](README.md) ｜ [简体中文](README.zh-CN.md) ｜ [日本語](README.ja.md) ｜ **English** ｜ [Tiếng Việt](README.vi.md)
 
 # BE Task Auto-Complete
 
@@ -42,7 +42,7 @@ A Chrome extension that automatically marks tasks as done on the Best-Estate (`a
 
 Click the extension icon in the toolbar to open it (if you cannot see the icon, pick it from the puzzle-piece button).
 
-- Switch language: 中文 / 日本語 / English (the panel on the page follows)
+- Switch language: 繁體中文 / 简体中文 / 日本語 / English / Tiếng Việt (the panel on the page follows)
 - **Open pending tasks** goes to `/tasks?status=pending`
 - Change auto-complete and levels, or click **Complete all**
 - Close the panel on the page with ×, and turn it back on here

@@ -1,14 +1,24 @@
 // 三語字串（浮窗同側邊欄共用）
 globalThis.BE_I18N = {
   zh: {
-    title: "任務自動完成", auto: "自動完成（載入／換頁時）", levels: "處理嘅等級：", run: "一鍵全部完成",
-    none: "（未有紀錄）", close: "關閉浮窗", showPanel: "喺網頁右下角顯示浮窗", open: "打開未完成任務", lang: "語言",
-    noTab: "請先打開任務一覽頁（撳上面「打開未完成任務」），再試一次",
-    idle: "自動檢查：第 {0} 頁冇需要完成嘅任務", autoRun: "自動處理中（第 {0} 頁）…",
-    autoOk: "自動完成：第 {0} 頁已完成 {1} 個（今次載入累計）", autoFail: "自動處理失敗（第 {0} 頁），稍後重試",
-    busy: "處理緊，請稍等…", first: "返去第 1 頁…", page: "第 {0} 頁處理中… 已完成 {1} 個",
-    next: "第 {0} 頁完成，翻去下一頁… 已完成 {1} 個", done: "完成 {0} 個（手動：第 1–{1} 頁）",
-    doneFail: "完成 {0} 個，失敗 {2} 個（手動：第 1–{1} 頁）",
+    title: "任務自動完成", auto: "自動完成（載入／換頁時）", levels: "要處理的優先度：", run: "一鍵全部完成",
+    none: "（尚無紀錄）", close: "關閉浮動視窗", showPanel: "在網頁右下角顯示浮動視窗", open: "開啟未完成任務", lang: "語言",
+    noTab: "請先開啟任務列表（按上方「開啟未完成任務」），再試一次",
+    idle: "自動檢查：第 {0} 頁沒有需要完成的任務", autoRun: "自動處理中（第 {0} 頁）…",
+    autoOk: "自動完成：第 {0} 頁已完成 {1} 個（本次載入累計）", autoFail: "自動處理失敗（第 {0} 頁），稍後重試",
+    busy: "處理中，請稍候…", first: "回到第 1 頁…", page: "第 {0} 頁處理中… 已完成 {1} 個",
+    next: "第 {0} 頁完成，前往下一頁… 已完成 {1} 個", done: "已完成 {0} 個（手動：第 1–{1} 頁）",
+    doneFail: "已完成 {0} 個，失敗 {2} 個（手動：第 1–{1} 頁）",
+  },
+  cn: {
+    title: "任务自动完成", auto: "自动完成（载入／翻页时）", levels: "要处理的优先级：", run: "一键全部完成",
+    none: "（暂无记录）", close: "关闭浮窗", showPanel: "在网页右下角显示浮窗", open: "打开未完成任务", lang: "语言",
+    noTab: "请先打开任务列表（点上方“打开未完成任务”），再试一次",
+    idle: "自动检查：第 {0} 页没有需要完成的任务", autoRun: "自动处理中（第 {0} 页）…",
+    autoOk: "自动完成：第 {0} 页已完成 {1} 个（本次载入累计）", autoFail: "自动处理失败（第 {0} 页），稍后重试",
+    busy: "处理中，请稍候…", first: "返回第 1 页…", page: "第 {0} 页处理中… 已完成 {1} 个",
+    next: "第 {0} 页完成，翻到下一页… 已完成 {1} 个", done: "已完成 {0} 个（手动：第 1–{1} 页）",
+    doneFail: "已完成 {0} 个，失败 {2} 个（手动：第 1–{1} 页）",
   },
   ja: {
     title: "タスク自動完了", auto: "自動完了（読み込み・ページ切替時）", levels: "対象の優先度：", run: "すべて完了にする",
@@ -29,6 +39,16 @@ globalThis.BE_I18N = {
     busy: "Still working, please wait…", first: "Going back to page 1…", page: "Page {0}… {1} completed",
     next: "Page {0} done, next page… {1} completed", done: "Completed {0} (manual: pages 1–{1})",
     doneFail: "Completed {0}, failed {2} (manual: pages 1–{1})",
+  },
+  vi: {
+    title: "Tự động hoàn thành nhiệm vụ", auto: "Tự động hoàn thành khi tải / chuyển trang", levels: "Mức ưu tiên cần xử lý:", run: "Hoàn thành tất cả",
+    none: "(chưa có lịch sử)", close: "Đóng bảng", showPanel: "Hiện bảng ở góc dưới bên phải trang", open: "Mở nhiệm vụ chưa xử lý", lang: "Ngôn ngữ",
+    noTab: "Hãy mở danh sách nhiệm vụ trước (bấm “Mở nhiệm vụ chưa xử lý” ở trên), rồi thử lại",
+    idle: "Tự kiểm tra: trang {0} không có nhiệm vụ cần hoàn thành", autoRun: "Đang xử lý (trang {0})…",
+    autoOk: "Tự động: trang {0}, đã hoàn thành {1} (lần tải này)", autoFail: "Xử lý thất bại (trang {0}), sẽ thử lại",
+    busy: "Đang xử lý, vui lòng chờ…", first: "Đang quay về trang 1…", page: "Trang {0}… đã hoàn thành {1}",
+    next: "Xong trang {0}, sang trang tiếp… đã hoàn thành {1}", done: "Đã hoàn thành {0} (thủ công: trang 1–{1})",
+    doneFail: "Đã hoàn thành {0}, thất bại {2} (thủ công: trang 1–{1})",
   },
 };
 globalThis.BE_DEF = { auto: true, lang: "zh", showPanel: true, levels: { HIGHEST: true, HIGH: true, MEDIUM: true, LOW: true } };

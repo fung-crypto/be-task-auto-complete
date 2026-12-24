@@ -1,8 +1,8 @@
-[中文](README.md) ｜ **日本語** ｜ [English](README.en.md)
+[繁體中文](README.md) ｜ [简体中文](README.zh-CN.md) ｜ **日本語** ｜ [English](README.en.md) ｜ [Tiếng Việt](README.vi.md)
 
 # BEタスク 自動完了
 
-Best-Estate（`agent.best-estate.jp`）のタスク一覧で、タスクを自動的に「対応済み」にする Chrome 拡張機能です。表示言語は中文・日本語・English から選べます。
+Best-Estate（`agent.best-estate.jp`）のタスク一覧で、タスクを自動的に「対応済み」にする Chrome 拡張機能です。表示言語は繁體中文・简体中文・日本語・English・Tiếng Việt から選べます。
 
 > **インストール前にご確認ください：** 初期設定で自動完了がオン、4つの優先度（HIGHEST／HIGH／MEDIUM／LOW）がすべて対象です。インストール後にタスク一覧を開くと、すぐに完了処理が始まります。止めたい場合は、右下のパネルで「自動完成」のチェックを外してください。
 
@@ -48,7 +48,7 @@ Chrome のアドレスバーに `chrome://extensions` と入力して Enter を�
 
 ツールバーの拡張機能アイコンをクリックすると開きます（見つからない場合はパズルのボタンから選択）。
 
-- 言語の切り替え：中文／日本語／English（右下のパネルにも反映）
+- 言語の切り替え：繁體中文／简体中文／日本語／English／Tiếng Việt（右下のパネルにも反映）
 - **未対応タスクを開く**：`/tasks?status=pending` へ移動
 - 自動完了と優先度の設定、「すべて完了にする」
 - 右下のパネルは × で閉じられます。サイドバーで再表示できます

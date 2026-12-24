@@ -13,7 +13,7 @@
   }
 
   function render() {
-    document.documentElement.lang = { zh: "zh-Hant", ja: "ja", en: "en" }[cfg.lang];
+    document.documentElement.lang = { zh: "zh-Hant", cn: "zh-Hans", ja: "ja", en: "en", vi: "vi" }[cfg.lang];
     for (const el of document.querySelectorAll("[data-t]")) el.textContent = BE_T(cfg.lang, el.dataset.t);
     $("lang").value = cfg.lang;
     $("auto").checked = cfg.auto;
